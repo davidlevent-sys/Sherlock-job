@@ -1,0 +1,6 @@
+{
+  "name": "L'Enquête du Marché Caché",
+  "description": "Une enquête interactive et gamifiée sous forme de tableau d'investigation pour explorer le marché caché de l'emploi avec des quiz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
