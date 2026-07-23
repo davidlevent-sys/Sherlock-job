@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { HelpCircle, Star, Award, Sparkles, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { cardsData, connections, CardItem } from "../data/cardsData";
+import { cardsData, connections, CardItem, mentoratCardData } from "../data/cardsData";
 import DetectiveCard from "./DetectiveCard";
 import CardDetailModal from "./CardDetailModal";
 import { audioSynth } from "../utils/audio";
@@ -43,10 +43,11 @@ export default function Board({ solvedCards, onSolveCard }: BoardProps) {
     }, 400);
   };
 
-  const solvedCount = Object.keys(solvedCards).length;
+  const solvedCount = Object.keys(solvedCards).filter(id => id !== "mentorat").length;
   const isAllSolved = solvedCount === cardsData.length;
+  const isMentoratSolved = "mentorat" in solvedCards;
   const totalScore = Object.keys(solvedCards).reduce((acc: number, key: string) => acc + (solvedCards[key] || 0), 0);
-  const isPerfectScore = isAllSolved && totalScore === cardsData.length * 3;
+  const isPerfectScore = isAllSolved && isMentoratSolved && totalScore === (cardsData.length * 3 + 5);
 
   const handleClaimBadge = () => {
     audioSynth.playSuccess();
@@ -75,21 +76,23 @@ export default function Board({ solvedCards, onSolveCard }: BoardProps) {
                 ENQUÊTE RÉSOLUE AVEC SUCCÈS !
               </h2>
               <p className="text-xs text-neutral-300 mt-1">
-                {isPerfectScore 
-                  ? "Rapport impeccable ! Vous avez récolté les indices avec un taux de réussite de 100%."
-                  : `Affaire bouclée ! Vous avez résolu l'intégralité des 9 dossiers (${totalScore} / 27 points).`}
+                {isMentoratSolved
+                  ? `Félicitations Inspecteur ! Vous avez résolu toutes les fiches, y compris la Carte Secrète du Mentorat (${totalScore} pts).`
+                  : `Affaire bouclée ! Vous avez résolu l'intégralité des 9 dossiers (${totalScore} / 27 points). Découvrez la Carte Secrète !`}
               </p>
             </div>
           </div>
 
-          <button
-            onClick={handleClaimBadge}
-            id="btn-claim-badge"
-            className="bg-amber-500 hover:bg-amber-400 text-neutral-950 font-mono text-xs uppercase font-bold tracking-wider px-6 py-2.5 rounded shadow-lg transition-all duration-200 cursor-pointer active:scale-95 flex items-center gap-1.5 shrink-0"
-          >
-            <Sparkles size={14} />
-            Obtenir mon diplôme
-          </button>
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              onClick={() => handleCardClick(mentoratCardData)}
+              id="btn-open-secret-card"
+              className="bg-amber-500 hover:bg-amber-400 text-neutral-950 font-mono text-xs uppercase font-bold tracking-wider px-5 py-2.5 rounded shadow-lg transition-all duration-200 cursor-pointer active:scale-95 flex items-center gap-1.5 shrink-0"
+            >
+              <Sparkles size={14} />
+              {isMentoratSolved ? "🔑 Carte Secrète (5/5)" : "🔑 Carte Secrète"}
+            </button>
+          </div>
         </motion.div>
       )}
 

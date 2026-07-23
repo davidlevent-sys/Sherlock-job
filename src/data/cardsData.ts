@@ -818,3 +818,92 @@ export const cardsData: CardItem[] = [
     ]
   }
 ];
+
+export const mentoratCardData: CardItem = {
+  id: "mentorat",
+  title: "LE MENTORAT",
+  subtitle: "ACCOMPAGNEMENT INDIVIDUEL",
+  category: "Accompagnement",
+  badge: "Carte secrète",
+  themeColor: "amber",
+  pinColor: "#f59e0b",
+  iconName: "Users",
+  frontTitle: "ACCOMPAGNEMENT : LE MENTORAT",
+  description: "Un accompagnement individuel dans lequel un mentor bénévole guide un jeune adulte, l'écoute et l'aide à avancer dans ses projets.",
+  keyStats: [
+    { label: "Formule", value: "Individuelle" },
+    { label: "Format", value: "Présentiel / Distanciel" },
+    { label: "Cadre", value: "Encadré & Sécurisé" }
+  ],
+  objectifs: [
+    "Croire en son potentiel, prendre confiance en soi et se sentir soutenu au quotidien.",
+    "Structurer sa recherche d'emploi et apprendre à développer son réseau professionnel.",
+    "Être conseillé pour son orientation et bénéficier d'une meilleure méthode de travail."
+  ],
+  details: [
+    "POURQUOI TROUVER UN MENTOR ? • CONFIANCE EN SOI (croire en son potentiel, se sentir soutenu) • INSERTION PROFESSIONNELLE (structurer sa recherche d'emploi et développer son réseau) • ORIENTATION (découvrir des métiers et explorer de nouvelles opportunités) • RÉUSSITE SCOLAIRE (mieux organiser son travail, acquérir une méthode).",
+    "UN BINÔME DE CONFIANCE : Une relation de mentorat repose sur un engagement personnel volontaire fondé sur la confiance, la bienveillance et le respect mutuel.",
+    "DANS LA DURÉE & AVEC SUIVI : Plusieurs heures de rencontre par mois. Une structure encadre le binôme, forme le mentor et suit la relation dans un cadre sécurisé."
+  ],
+  xPercent: 50,
+  yPercent: 50,
+  quiz: [
+    {
+      id: "mentorat-q1",
+      text: "Qu'est-ce que le mentorat selon cette fiche d'accompagnement ?",
+      options: [
+        "Un stage rémunéré obligatoire de 6 mois dans une entreprise locale",
+        "Un accompagnement individuel dans lequel un mentor bénévole guide un jeune adulte, l'écoute et l'aide à avancer dans ses projets",
+        "Un cours magistral théorique dispensé en amphi universitaire"
+      ],
+      correctIndex: 1,
+      explanation: "Le mentorat est un accompagnement individuel dans lequel un mentor bénévole guide un jeune adulte, l'écoute et l'aide à avancer dans ses projets."
+    },
+    {
+      id: "mentorat-q2",
+      text: "Lequel de ces bénéfices fait partie des 4 piliers de 'Pourquoi trouver un mentor' ?",
+      options: [
+        "Confiance en soi, Insertion professionnelle, Orientation et Réussite scolaire",
+        "Paiement automatique des frais de scolarité et logement gratuit",
+        "Obtention directe d'un diplôme sans passer d'examens"
+      ],
+      correctIndex: 0,
+      explanation: "Les 4 piliers fondamentaux mentionnés sur la carte sont : Confiance en soi, Insertion professionnelle, Orientation, et Réussite scolaire."
+    },
+    {
+      id: "mentorat-q3",
+      text: "Sur quelles valeurs repose la relation d'engagement personnel dans un binôme de mentorat ?",
+      options: [
+        "La confiance, la bienveillance et le respect mutuel",
+        "La compétition, l'obligation de résultat financier et la pression",
+        "L'anonymat strict sans aucun contact direct"
+      ],
+      correctIndex: 0,
+      explanation: "La relation de mentorat est un engagement volontaire centré sur la confiance, la bienveillance et le respect mutuel entre le mentor et le jeune."
+    },
+    {
+      id: "mentorat-q4",
+      text: "Comment s'organisent la fréquence et la durée des rencontres entre le mentor et le jeune ?",
+      options: [
+        "Une seule rencontre de 10 minutes au début de l'année",
+        "Plusieurs heures de rencontre par mois, en présentiel ou à distance",
+        "Uniquement par appels téléphoniques quotidiens de 8 heures"
+      ],
+      correctIndex: 1,
+      explanation: "Le mentorat s'inscrit dans la durée avec plusieurs heures de rencontre par mois, aussi bien en présentiel qu'à distance."
+    },
+    {
+      id: "mentorat-q5",
+      text: "Quel est le rôle essentiel de la structure qui encadre le binôme de mentorat ?",
+      options: [
+        "Elle encadre le binôme, forme le mentor et suit la relation dans un cadre sécurisé",
+        "Elle perçoit un pourcentage sur les futurs salaires du jeune",
+        "Elle impose au jeune le choix de sa carrière professionnelle"
+      ],
+      correctIndex: 0,
+      explanation: "Une structure dédiée encadre le binôme, forme le mentor et assure le suivi rigoureux de la relation dans un cadre sécurisé."
+    }
+  ]
+};
+
+
